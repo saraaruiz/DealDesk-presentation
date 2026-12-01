@@ -271,7 +271,6 @@ p,li{font-size:28px;line-height:1.38}
   <header class="hud">
     <div class="brand"><img class="logo-eye" src="{{logo_eye}}" alt="DealDesk"><b>DealDesk</b> <span id="where">Process journey</span></div>
     <div class="hud-r">
-      <button class="pill solid" data-films="0"><svg class="i"><use href="#i-play"/></svg>Walkthrough video</button>
       <button class="pill" id="menuBtn" aria-expanded="false">Contents</button>
       <span class="count" id="count">1 / 8</span>
     </div>
@@ -285,10 +284,11 @@ p,li{font-size:28px;line-height:1.38}
     <p class="sub rv" style="--d:2">A second look before a deal message leaves the firm.</p>
     <p class="meta rv" style="--d:3">Sara Ruíz Díaz · UX/UI designer · Bogotá · November 25, 2026<br>Fictional product, fictional data (Project Harbor). Nothing is sent.</p>
     <div class="acts rv" style="--d:4">
-      <a class="pill solid" data-win="doc" href="https://docs.google.com/document/d/1ZfMwIYkjEEj_gUwjJjqtu9YYewYgbQLxrB49bfrzEMM/edit?usp=sharing" target="_blank" rel="noopener"><svg class="b"><use href="#b-gdocs"/></svg>Open the process document<svg class="i"><use href="#i-out"/></svg></a>
+      <button class="pill solid" data-films="0"><svg class="i"><use href="#i-play"/></svg>Walkthrough video</button>
+      <a class="pill" data-win="doc" href="https://docs.google.com/document/d/1ZfMwIYkjEEj_gUwjJjqtu9YYewYgbQLxrB49bfrzEMM/edit?usp=sharing" target="_blank" rel="noopener"><svg class="b"><use href="#b-gdocs"/></svg>Open the process document<svg class="i"><use href="#i-out"/></svg></a>
+      <a class="pill" href="https://www.figma.com/board/1eAfrWpTDN2GHfqX1joCZF/Futureproofing-Challenge---DealDesk" target="_blank" rel="noopener"><svg class="b"><use href="#b-figma"/></svg>FigJam · ideation<svg class="i"><use href="#i-out"/></svg></a>
       <a class="pill" data-win="proto" href="https://www.figma.com/proto/jgldLsdlZKwrYC2xhzIm7k/DealDesk---Futureproofing?node-id=173-2546&viewport=401%2C15%2C0.3&t=MKHOg2uJodCdIbC7-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=173%3A2529&show-proto-sidebar=1" target="_blank" rel="noopener"><svg class="b"><use href="#b-figma"/></svg>App prototype<svg class="i"><use href="#i-out"/></svg></a>
       <a class="pill" data-win="home" href="https://deal-desk-app.pages.dev/" target="_blank" rel="noopener"><svg class="i"><use href="#i-monitor"/></svg>Homepage<svg class="i"><use href="#i-out"/></svg></a>
-      <button class="pill" data-films="1"><svg class="i"><use href="#i-play"/></svg>Watch the films</button>
     </div>
     <div class="phones rv" style="--d:3" aria-hidden="true">
       <div class="phone p1"><img src="{{home}}" alt=""></div>
@@ -562,7 +562,7 @@ var FJ="https://www.figma.com/board/1eAfrWpTDN2GHfqX1joCZF/Futureproofing-Challe
 var FG="https://www.figma.com/design/jgldLsdlZKwrYC2xhzIm7k/DealDesk---Futureproofing";
 function L(t,u){return '<a class="go" href="'+u+'" target="_blank" rel="noopener">'+t+' ↗</a>'}
 var D={
-0:{chips:[["Open the FigJam","L",FJ],["Open the Figma file","L",FG]],notes:"Hi, I am Sara. This is the process behind DealDesk: how I understood the user, what I decided, what I checked and what I would do next. Everything is fictional and nothing is sent."},
+0:{chips:[],notes:"Hi, I am Sara. This is the process behind DealDesk: how I understood the user, what I decided, what I checked and what I would do next. Everything is fictional and nothing is sent."},
 1:{chips:[
 ["What is an advisory firm?","p","What is a boutique transaction-advisory firm?","<p>A small firm that helps companies and investors complete deals: buying, selling, merging, raising capital.</p><p>Many deals run at once, and every message can carry confidential deal information. That is why a wrong recipient is a real risk, not a typo.</p>"],
 ["Who is who","p","Who is who in the sample","<ul><li><b>Jordan Reyes</b> · deal coordinator, the primary user. Invented. Prepares the messages.</li><li><b>Dana Whitfield</b> · deal owner. Decides exceptions.</li><li><b>Pat and Alex</b> · on the Harbor deal team.</li><li><b>Sam Lee</b> · works for the client, but is not on the deal team.</li></ul>"],
@@ -616,7 +616,7 @@ pop.addEventListener("click",function(e){e.stopPropagation();if(e.target===pop||
 var notes=document.createElement("div");notes.className="notes";stage.appendChild(notes);
 function curI(){for(var i=0;i<slides.length;i++)if(slides[i].classList.contains("active"))return i;return 0}
 function setNotes(){var d=D[curI()];notes.innerHTML="<small>WHAT I SAY · press N to hide</small>"+(d?d.notes:"")}
-slides.forEach(function(s,i){var d=D[i];if(!d)return;var w=document.createElement("div");w.className="chips";
+slides.forEach(function(s,i){var d=D[i];if(!d||!d.chips.length)return;var w=document.createElement("div");w.className="chips";
 var ex=document.createElement("button");ex.type="button";ex.className="exp";ex.innerHTML='Explore <small>'+d.chips.length+' \u00b7 N = what I say</small>';
 var list=document.createElement("div");list.className="list";
 d.chips.forEach(function(c){var isL=c[1]==="L",b=document.createElement(isL?"a":"button");b.className="chip"+(isL?" link":"");b.textContent=c[0];
