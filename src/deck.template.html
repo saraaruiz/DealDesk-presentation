@@ -56,6 +56,7 @@ body.ready #stage{opacity:1}
 .arr:hover,.arr:focus-visible{opacity:1;background:rgba(255,255,255,.1)}
 .arr.l{left:10px}.arr.r{right:10px}
 .arr[disabled]{opacity:0;pointer-events:none}
+.hint{position:absolute;right:96px;bottom:30px;font:500 20px var(--f);opacity:.55;z-index:20;transition:opacity .5s}
 .hint kbd{font:inherit;border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:1px 8px}
 .hint.off{opacity:0}
 .dots{position:absolute;left:96px;bottom:34px;display:flex;gap:12px;z-index:20}
@@ -200,30 +201,34 @@ p,li{font-size:28px;line-height:1.38}
   .menu a{font-size:16px;padding:8px 4px}
   .menu .x{top:10px;right:10px;padding:8px 14px;font-size:14px}
 }
-/* ===== interactive layer: chips, popups, speaker notes ===== */
-.chips{position:absolute;right:96px;bottom:20px;z-index:25;display:flex;flex-direction:column;align-items:flex-end}
-.chips .exp{display:inline-flex;align-items:center;gap:12px;font:700 22px/1 var(--f);padding:0 26px;height:52px;border-radius:999px;background:linear-gradient(100deg,var(--blue),var(--violet));color:#fff;border:0;cursor:pointer}
-.chips .exp small{font:600 18px var(--f);opacity:.75}
-.chips .list{display:none;flex-direction:column;align-items:flex-end;gap:10px;position:absolute;right:0;bottom:64px;padding:18px;border-radius:26px;background:rgba(16,18,70,.94);border:1.5px solid var(--glass-b);box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.chips.open .list{display:flex}
-.chip{display:inline-flex;align-items:center;gap:10px;font:600 21px/1 var(--f);padding:0 20px;height:50px;border-radius:999px;background:var(--glass);border:1.5px solid var(--glass-b);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);transition:background .25s,transform .25s var(--ease),border-color .25s;cursor:pointer;color:#fff;text-decoration:none}
-.chip::before{content:'+';font-weight:700;color:var(--sky)}
-.chip:hover,.chip:focus-visible{background:rgba(143,176,255,.2);border-color:var(--sky);transform:translateY(-2px)}
-.chip.link::before{content:'\2197'}
-.pop{position:absolute;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(4,5,46,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.pop.open{display:flex}
-.pop .panel{position:relative;width:1180px;max-height:880px;overflow:auto;padding:52px 60px;border-radius:32px;background:rgba(16,18,70,.94);border:1.5px solid var(--glass-b);box-shadow:0 40px 120px rgba(0,0,0,.55)}
-.pop h3{font-size:46px;letter-spacing:-.02em;margin-bottom:22px;padding-right:200px}
-.pop p,.pop li{font-size:30px;line-height:1.4;margin-bottom:14px}
-.pop ul{list-style:none;display:grid;gap:12px}
-.pop li{padding:16px 20px;border-radius:16px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12)}
+/* ===== interactive layer: Explore drawer (right side, never covers the slide centre) ===== */
+.pop{position:absolute;top:262px;right:40px;max-height:calc(100% - 300px);width:600px;z-index:70;display:none;pointer-events:none}
+.pop.open{display:block}
+.pop .panel{pointer-events:auto;position:relative;max-height:calc(1080px - 300px);overflow:auto;padding:34px 36px 30px;border-radius:28px;background:rgba(14,16,64,.93);border:1.5px solid var(--glass-b);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);box-shadow:0 30px 90px rgba(0,0,0,.5);animation:dr .35s var(--ease)}
+@keyframes dr{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+.pop .thread{display:flex;gap:6px;font:700 15px var(--f);letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px;flex-wrap:wrap}
+.pop .thread span{padding:6px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.18);opacity:.55}
+.pop .thread span.on{opacity:1;background:linear-gradient(100deg,var(--blue),var(--violet));border-color:transparent}
+.pop h3{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin-bottom:16px;padding-right:96px}
+.pop p,.pop li{font-size:23px;line-height:1.38;margin-bottom:12px}
+.pop ul{list-style:none;display:grid;gap:10px}
+.pop li{padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12)}
 .pop li b{color:var(--sky)}
-.pop .note{font-size:24px;opacity:.78;margin-top:18px}
-.pop .go{display:inline-flex;margin-top:18px;font:700 24px/1 var(--f);padding:16px 24px;border-radius:999px;background:linear-gradient(100deg,var(--blue),var(--violet));color:#fff;text-decoration:none}
-.pop .x2{position:absolute;top:34px;right:44px;font:600 24px var(--f);padding:12px 22px;border-radius:999px;border:1.5px solid var(--glass-b);color:#fff}
-.notes{position:absolute;left:96px;right:96px;bottom:130px;z-index:60;display:none;padding:26px 34px;border-radius:24px;background:rgba(16,18,70,.95);border:1.5px solid var(--sky);font:500 28px/1.4 var(--f)}
-.notes.on{display:block}
-.notes small{display:block;font:700 18px var(--f);letter-spacing:.08em;color:var(--sky);margin-bottom:10px}
+.pop small{display:block;font:500 17px var(--f);opacity:.7;margin-top:4px}
+.pop .note{font-size:19px;opacity:.78;margin-top:14px}
+.pop .go,.pop .row2 button{display:inline-flex;align-items:center;margin-top:12px;font:700 19px/1 var(--f);padding:13px 20px;border-radius:999px;background:linear-gradient(100deg,var(--blue),var(--violet));color:#fff;text-decoration:none;border:0;cursor:pointer}
+.pop .x2{position:absolute;top:26px;right:28px;font:600 17px var(--f);padding:9px 16px;border-radius:999px;border:1.5px solid var(--glass-b);color:#fff;background:transparent;cursor:pointer}
+.pop .back{font:600 17px var(--f);color:var(--sky);background:none;border:0;cursor:pointer;margin:0 0 12px;padding:0}
+.pop .items{display:grid;gap:10px}
+.pop .it{display:flex;align-items:center;gap:12px;font:600 21px/1.2 var(--f);padding:14px 18px;border-radius:16px;background:var(--glass);border:1.5px solid var(--glass-b);color:#fff;text-align:left;cursor:pointer;text-decoration:none;transition:background .25s,border-color .25s}
+.pop .it::before{content:'+';font-weight:700;color:var(--sky)}
+.pop .it.link::before{content:'\2197'}
+.pop .it.say::before{content:'\25B6'}
+.pop .it:hover,.pop .it:focus-visible{background:rgba(143,176,255,.2);border-color:var(--sky)}
+.pop .say-t{font-size:23px;line-height:1.45}
+.pop .hide{margin-top:14px;font:600 17px var(--f);color:var(--sky);background:none;border:0;cursor:pointer;padding:0}
+#expBtn.on{background:linear-gradient(100deg,var(--blue),var(--violet));border-color:transparent}
+@media (max-height:520px),(max-width:700px){.pop{top:70px;right:12px;left:12px;bottom:12px;width:auto}}
 </style>
 <link rel="icon" type="image/png" href="{{logo_eye}}">
 </head>
@@ -271,6 +276,7 @@ p,li{font-size:28px;line-height:1.38}
   <header class="hud">
     <div class="brand"><img class="logo-eye" src="{{logo_eye}}" alt="DealDesk"><b>DealDesk</b> <span id="where">Process journey</span></div>
     <div class="hud-r">
+      <button class="pill" id="expBtn" aria-expanded="false" title="Details for this slide (E)">Explore</button>
       <button class="pill" id="menuBtn" aria-expanded="false">Contents</button>
       <span class="count" id="count">1 / 8</span>
     </div>
@@ -411,7 +417,7 @@ p,li{font-size:28px;line-height:1.38}
   <!-- 6 ITERATION + LIMITS -->
   <section class="slide" data-title="Iteration, limits, next" data-bg="60,-25,-10,30,35,70">
     <div class="kick rv"><b>06 · 07</b> One iteration, limits and the next research question</div>
-    <h2 class="rv" style="--d:1">Ana couldn't undo a click. <em>Now she can.</em></h2>
+    <h2 class="rv" style="--d:1">Ana's wrong tap had no way back. <em>Now it does.</em></h2>
     <div class="row" style="margin-top:34px;gap:22px;flex:1;min-height:0">
       <div class="col" style="flex:1.2;gap:16px;min-height:0">
         <div class="rv" style="--d:2"><div class="shot" data-zoom="{{undo}}"><img src="{{undo}}" alt="Before: removing Sam had no undo. After: a toast says Sam Lee removed with Undo"></div></div>
@@ -565,20 +571,20 @@ var D={
 0:{chips:[],notes:"Hi, I am Sara. This is the process behind DealDesk: how I understood the user, what I decided, what I checked and what I would do next. Everything is fictional and nothing is sent."},
 1:{chips:[
 ["What is an advisory firm?","p","What is a boutique transaction-advisory firm?","<p>A small firm that helps companies and investors complete deals: buying, selling, merging, raising capital.</p><p>Many deals run at once, and every message can carry confidential deal information. That is why a wrong recipient is a real risk, not a typo.</p>"],
-["Who is who","p","Who is who in the sample","<ul><li><b>Jordan Reyes</b> · deal coordinator, the primary user. Invented. Prepares the messages.</li><li><b>Dana Whitfield</b> · deal owner. Decides exceptions.</li><li><b>Pat and Alex</b> · on the Harbor deal team.</li><li><b>Sam Lee</b> · works for the client, but is not on the deal team.</li></ul>"],
-["Jordan's day","p","Jordan's day (my assumption)","<p>Jordan prepares messages for several deals, on a phone, in a hurry. Working for the same client feels like permission to receive the message.</p><p class=\"note\">Assumption, not research. I did not interview real coordinators. This is why the phone-sized screen is the base view.</p>"],
-["Research in the FigJam","p","What I read, as context","<p>A light desk benchmark of similar tools, and public reports on misdelivered email.</p><p class=\"note\">Context, not proof for DealDesk. Public, partly vendor-run surveys. I did not test DealDesk with users.</p>"+L("Open the FigJam board",FJ)]
+["Who is who","p","Who is who in the sample","<ul><li><b>Jordan Reyes</b> · deal coordinator, the primary user. Invented. Prepares the messages.</li><li><b>Dana Whitfield</b> · deal owner. Decides exceptions.</li><li><b>Pat and Alex</b> · on the Harbor deal team.</li><li><b>Sam Lee</b> · works for the client, but is not on the deal team.</li></ul><p class=\"note\">Jordan and Dana are invented examples. Pat, Alex and Sam receive the message and do not use the app.</p>"+L("See who is who in the FigJam",FJ)],
+["Jordan's day","p","Jordan's day (my assumption)","<p>Jordan prepares messages for several deals, on a phone, in a hurry. Working for the same client feels like permission to receive the message.</p><p class=\"note\">Assumption, not research. I did not interview real coordinators. This is why the phone-sized screen is the base view.</p>"+L("See the understanding board",FJ)],
+["Research · context only","p","Research: context, not proof","<ul><li><b>More than 50%</b> of error breaches were misdelivery: sending something to the wrong recipient. <small>Verizon DBIR 2024 (2023 data)</small></li><li><b>29%</b> said their business lost a client after an email went to the wrong person. <small>Tessian 2022, self-reported survey run by an email-security vendor</small></li></ul><p class=\"note\">Context, not proof for DealDesk. These are public reports or vendor surveys, and none is about boutique advisory firms. I did not test DealDesk with users.</p>"+L("Open the research in the FigJam",FJ)]
 ],notes:"The customer is a boutique advisory firm. The primary user is Jordan, an invented deal coordinator who works fast. The risk is not a missing warning, it is a warning people learn to ignore. I used public reports as context only. I did not test with real coordinators."},
 2:{chips:[
 ["Pencils before pixels","p","Pencils before pixels","<p>I drew the first screen by hand before opening Figma. It showed me I did not understand the context well enough yet.</p><p>So I went back to the roles and the brief rules, and only then moved to wireframes.</p>"+L("See the wireframes in the FigJam",FJ)],
-["Task flow","p","Task flow","<ul><li><b>1</b> Open the draft: project, recipients, review status</li><li><b>2</b> Inspect issues next to the person or sentence</li><li><b>3</b> Fix it, or ask the deal owner. Pending is not resolved</li><li><b>4</b> Check recipients, wording and approval</li><li><b>5</b> Simulated send and a short record</li></ul>"],
+["Task flow","p","Task flow","<ul><li><b>1</b> Open the draft: project, recipients, review status</li><li><b>2</b> Inspect issues next to the person or sentence</li><li><b>3</b> Fix it, or ask the deal owner. Pending is not resolved</li><li><b>4</b> Check recipients, wording and approval</li><li><b>5</b> Simulated send and a short record</li></ul>"+L("See the task flow in the FigJam",FJ)],
 ["What I assumed","p","Assumptions","<p>Phone first. A fixed rule, not AI, flags certainty wording. One exception request at a time is enough to show the pattern. Dark is the base theme.</p>"]
 ],notes:"Before Figma I drew the first screen on paper. That showed me I needed to understand the roles first. These are assumptions, labeled as assumptions. The task flow has five steps."},
 3:{chips:[
 ["A · Inline (chosen)","p","A · Inline review","<p>Issues appear in the message and in a sheet, next to the person or sentence they describe.</p><p class=\"note\">Trade-off: keeps context, but the screen is denser, so hierarchy has to carry it.</p>"],
 ["B · Guided","p","B · Guided review","<p>A step-by-step review of each issue before Send.</p><p class=\"note\">Trade-off: a clearer sequence, but it adds steps to every message, even clean ones.</p>"],
 ["Prevent only","p","Prevent only","<p>Never suggest people outside the deal team.</p><p class=\"note\">Removes most of the risk, but people still arrive by paste or reply. I kept it as the first layer, with detection behind it.</p>"],
-["What I took from B","p","The decision","<p>I kept A and took one thing from B: a separate sheet for asking the deal owner, because that is a different task from fixing the draft.</p><p>The guarantee sentence blocks. It is not a soft warning, and there is no \"send anyway\".</p><p class=\"note\">This is my judgment, not a tested result.</p>"]
+["What I took from B","p","The decision","<p>I kept A and took one thing from B: a separate sheet for asking the deal owner, because that is a different task from fixing the draft.</p><p>The guarantee sentence blocks. It is not a soft warning, and there is no \"send anyway\".</p><p class=\"note\">This is my judgment, not a tested result.</p>"+L("See the ideation in the FigJam",FJ)]
 ],notes:"I compared inline review with a guided review. I chose inline because it keeps context, and took one idea from the guided option: a separate sheet to ask the owner. This is my judgment, not a tested result."},
 4:{chips:[
 ["Status language","p","Status: word + mark + border","<ul><li><b>✕ BLOCKED</b> solid, thick. Fix it or ask the owner. Send off.</li><li><b>… PENDING</b> dashed. Requested, not approved. Send off.</li><li><b>↻ OUTDATED</b> dashed. The message changed after the check. Send off.</li><li><b>! UNAVAILABLE</b> dashed. The review could not run. Send off.</li><li><b>✓ READY</b> solid. Nothing blocks this version. Send on.</li></ul>"],
@@ -606,34 +612,31 @@ var D={
 };
 var stage=document.getElementById("stage");if(!stage)return;
 var slides=[].slice.call(stage.querySelectorAll(".slide"));
-var pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","dialog");pop.setAttribute("aria-modal","true");
-pop.innerHTML='<div class="panel"><button class="x2" type="button">Close · Esc</button><div class="pb"></div></div>';
+var STEP=[-1,0,0,1,1,2,2,3],STEPS=["Understand","Design","Test","Deliver"];
+var pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","dialog");pop.setAttribute("aria-label","Explore this slide");
+pop.innerHTML='<div class="panel"><button class="x2" type="button">Close</button><div class="pb"></div></div>';
 stage.appendChild(pop);
-var pb=pop.querySelector(".pb");
-function openP(t,h){pb.innerHTML="<h3>"+t+"</h3>"+h;pop.classList.add("open");pop.querySelector(".x2").focus()}
-function closeP(){pop.classList.remove("open")}
-pop.addEventListener("click",function(e){e.stopPropagation();if(e.target===pop||e.target.classList.contains("x2"))closeP()});
-var notes=document.createElement("div");notes.className="notes";stage.appendChild(notes);
+var pb=pop.querySelector(".pb"),eb=document.getElementById("expBtn");
 function curI(){for(var i=0;i<slides.length;i++)if(slides[i].classList.contains("active"))return i;return 0}
-function setNotes(){var d=D[curI()];notes.innerHTML="<small>WHAT I SAY · press N to hide</small>"+(d?d.notes:"")}
-slides.forEach(function(s,i){var d=D[i];if(!d||!d.chips.length)return;var w=document.createElement("div");w.className="chips";
-var ex=document.createElement("button");ex.type="button";ex.className="exp";ex.innerHTML='Explore <small>'+d.chips.length+' \u00b7 N = what I say</small>';
-var list=document.createElement("div");list.className="list";
-d.chips.forEach(function(c){var isL=c[1]==="L",b=document.createElement(isL?"a":"button");b.className="chip"+(isL?" link":"");b.textContent=c[0];
-if(isL){b.href=c[2];b.target="_blank";b.rel="noopener"}else{b.type="button";b.addEventListener("click",function(){w.classList.remove("open");openP(c[2],c[3])})}
-b.addEventListener("click",function(e){e.stopPropagation()});list.appendChild(b)});
-ex.addEventListener("click",function(e){e.stopPropagation();w.classList.toggle("open")});
-w.addEventListener("mouseenter",function(){if(matchMedia("(hover:hover)").matches)w.classList.add("open")});
-w.addEventListener("mouseleave",function(){w.classList.remove("open")});
-w.appendChild(list);w.appendChild(ex);s.appendChild(w)});
+function thread(){var k=STEP[curI()];if(k<0)return"";return'<div class="thread">'+STEPS.map(function(n,i){return'<span'+(i===k?' class="on"':'')+'>'+n+'</span>'}).join("")+'</div>'}
+function show(h){pb.innerHTML=thread()+h;pop.classList.add("open");eb.classList.add("on");eb.setAttribute("aria-expanded","true")}
+function closeP(){pop.classList.remove("open");eb.classList.remove("on");eb.setAttribute("aria-expanded","false")}
+function list(){var d=D[curI()];if(!d)return;var h='<h3>Explore this slide</h3><div class="items">';
+d.chips.forEach(function(c,k){h+=c[1]==="L"?'<a class="it link" href="'+c[2]+'" target="_blank" rel="noopener">'+c[0]+'</a>':'<button class="it" type="button" data-k="'+k+'">'+c[0]+'</button>'});
+h+='<button class="it say" type="button" data-say="1">What I say (script)</button></div>';show(h)}
+function detail(k){var c=D[curI()].chips[k];show('<button class="back" type="button" data-back="1">\u2190 Back</button><h3>'+c[2]+'</h3>'+c[3])}
+function say(){var d=D[curI()];show('<button class="back" type="button" data-back="1">\u2190 Back</button><h3>What I say</h3><p class="say-t">'+d.notes+'</p><button class="hide" type="button" data-hide="1">Hide script</button>')}
+pop.addEventListener("click",function(e){e.stopPropagation();var t=e.target.closest("[data-k],[data-back],[data-say],[data-hide],.x2");if(!t)return;
+if(t.classList.contains("x2")||t.dataset.hide)closeP();else if(t.dataset.back)list();else if(t.dataset.say)say();else detail(+t.dataset.k)});
+pop.addEventListener("wheel",function(e){e.stopPropagation()},{passive:true});
+pop.addEventListener("touchstart",function(e){e.stopPropagation()},{passive:true});pop.addEventListener("touchend",function(e){e.stopPropagation()},{passive:true});
+eb.addEventListener("click",function(e){e.stopPropagation();pop.classList.contains("open")?closeP():list()});
 document.addEventListener("keydown",function(e){
 if(e.key==="Escape"&&pop.classList.contains("open")){closeP();e.stopImmediatePropagation();return}
-if(pop.classList.contains("open")&&/Arrow|Page| /.test(e.key)){e.stopImmediatePropagation();return}
-if((e.key==="n"||e.key==="N")&&!e.metaKey&&!e.ctrlKey&&!e.altKey){notes.classList.toggle("on");setNotes()}
+if((e.key==="n"||e.key==="N"||e.key==="e"||e.key==="E")&&!e.metaKey&&!e.ctrlKey&&!e.altKey){if(pop.classList.contains("open"))closeP();else if(/n/i.test(e.key))say();else list()}
 },true);
-var last=curI();var mo=new MutationObserver(function(){var c=curI();if(c!==last){last=c;setNotes();closeP()}});
+var last=curI();var mo=new MutationObserver(function(){var c=curI();if(c!==last){last=c;closeP()}});
 slides.forEach(function(s){mo.observe(s,{attributes:true,attributeFilter:["class"]})});
-setNotes();
 })();
 </script>
 </body>
