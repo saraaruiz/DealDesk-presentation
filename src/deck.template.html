@@ -201,34 +201,21 @@ p,li{font-size:28px;line-height:1.38}
   .menu a{font-size:16px;padding:8px 4px}
   .menu .x{top:10px;right:10px;padding:8px 14px;font-size:14px}
 }
-/* ===== interactive layer: Explore drawer (right side, never covers the slide centre) ===== */
-.pop{position:absolute;top:262px;right:40px;max-height:calc(100% - 300px);width:600px;z-index:70;display:none;pointer-events:none}
-.pop.open{display:block}
-.pop .panel{pointer-events:auto;position:relative;max-height:calc(1080px - 300px);overflow:auto;padding:34px 36px 30px;border-radius:28px;background:rgba(14,16,64,.93);border:1.5px solid var(--glass-b);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);box-shadow:0 30px 90px rgba(0,0,0,.5);animation:dr .35s var(--ease)}
-@keyframes dr{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
-.pop .thread{display:flex;gap:6px;font:700 15px var(--f);letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px;flex-wrap:wrap}
-.pop .thread span{padding:6px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.18);opacity:.55}
-.pop .thread span.on{opacity:1;background:linear-gradient(100deg,var(--blue),var(--violet));border-color:transparent}
-.pop h3{font-size:34px;line-height:1.12;letter-spacing:-.02em;margin-bottom:16px;padding-right:96px}
-.pop p,.pop li{font-size:23px;line-height:1.38;margin-bottom:12px}
-.pop ul{list-style:none;display:grid;gap:10px}
-.pop li{padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12)}
-.pop li b{color:var(--sky)}
-.pop small{display:block;font:500 17px var(--f);opacity:.7;margin-top:4px}
-.pop .note{font-size:19px;opacity:.78;margin-top:14px}
-.pop .go,.pop .row2 button{display:inline-flex;align-items:center;margin-top:12px;font:700 19px/1 var(--f);padding:13px 20px;border-radius:999px;background:linear-gradient(100deg,var(--blue),var(--violet));color:#fff;text-decoration:none;border:0;cursor:pointer}
-.pop .x2{position:absolute;top:26px;right:28px;font:600 17px var(--f);padding:9px 16px;border-radius:999px;border:1.5px solid var(--glass-b);color:#fff;background:transparent;cursor:pointer}
-.pop .back{font:600 17px var(--f);color:var(--sky);background:none;border:0;cursor:pointer;margin:0 0 12px;padding:0}
-.pop .items{display:grid;gap:10px}
-.pop .it{display:flex;align-items:center;gap:12px;font:600 21px/1.2 var(--f);padding:14px 18px;border-radius:16px;background:var(--glass);border:1.5px solid var(--glass-b);color:#fff;text-align:left;cursor:pointer;text-decoration:none;transition:background .25s,border-color .25s}
-.pop .it::before{content:'+';font-weight:700;color:var(--sky)}
-.pop .it.link::before{content:'\2197'}
-.pop .it.say::before{content:'\25B6'}
-.pop .it:hover,.pop .it:focus-visible{background:rgba(143,176,255,.2);border-color:var(--sky)}
-.pop .say-t{font-size:23px;line-height:1.45}
-.pop .hide{margin-top:14px;font:600 17px var(--f);color:var(--sky);background:none;border:0;cursor:pointer;padding:0}
-#expBtn.on{background:linear-gradient(100deg,var(--blue),var(--violet));border-color:transparent}
-@media (max-height:520px),(max-width:700px){.pop{top:70px;right:12px;left:12px;bottom:12px;width:auto}}
+/* ===== hover cards: explain a card without leaving the slide ===== */
+.tipped{position:relative;cursor:help}
+.tipped::after{content:'i';position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 18px var(--f);color:#fff;background:rgba(143,176,255,.28);border:1.5px solid rgba(143,176,255,.6);z-index:3;transition:background .25s}
+.tipped:hover::after{background:var(--violet)}
+.tip{position:absolute;z-index:70;width:560px;padding:26px 30px 24px;border-radius:26px;background:rgba(14,16,64,.95);border:1.5px solid var(--glass-b);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);box-shadow:0 26px 80px rgba(0,0,0,.55);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .22s,transform .22s var(--ease)}
+.tip.on{opacity:1;transform:none}
+.tip.pin{pointer-events:auto}
+.tip h4{font:700 28px/1.15 var(--f);letter-spacing:-.02em;margin-bottom:12px}
+.tip p,.tip li{font-size:21px;line-height:1.38;margin-bottom:10px}
+.tip ul{list-style:none;display:grid;gap:8px}
+.tip li{padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12)}
+.tip li b{color:var(--sky)}
+.tip small{display:block;font:500 16px var(--f);opacity:.7;margin-top:3px}
+.tip .note{font-size:17px;opacity:.78;margin-top:10px}
+.tip .go{display:inline-flex;margin-top:8px;font:700 17px/1 var(--f);padding:11px 18px;border-radius:999px;background:linear-gradient(100deg,var(--blue),var(--violet));color:#fff;text-decoration:none}
 </style>
 <link rel="icon" type="image/png" href="{{logo_eye}}">
 </head>
@@ -276,7 +263,6 @@ p,li{font-size:28px;line-height:1.38}
   <header class="hud">
     <div class="brand"><img class="logo-eye" src="{{logo_eye}}" alt="DealDesk"><b>DealDesk</b> <span id="where">Process journey</span></div>
     <div class="hud-r">
-      <button class="pill" id="expBtn" aria-expanded="false" title="Details for this slide (E)">Explore</button>
       <button class="pill" id="menuBtn" aria-expanded="false">Contents</button>
       <span class="count" id="count">1 / 8</span>
     </div>
@@ -562,80 +548,83 @@ p,li{font-size:28px;line-height:1.38}
 })();
 </script>
 <script>
-/* interactive layer: chips open popups; N shows what to say */
+/* hover cards: hover (or tap) a marked card to read the detail; nothing to click, nothing to open */
 (function(){
 var FJ="https://www.figma.com/board/1eAfrWpTDN2GHfqX1joCZF/Futureproofing-Challenge---DealDesk";
-var FG="https://www.figma.com/design/jgldLsdlZKwrYC2xhzIm7k/DealDesk---Futureproofing";
-function L(t,u){return '<a class="go" href="'+u+'" target="_blank" rel="noopener">'+t+' ↗</a>'}
-var D={
-0:{chips:[],notes:"Hi, I am Sara. This is the process behind DealDesk: how I understood the user, what I decided, what I checked and what I would do next. Everything is fictional and nothing is sent."},
-1:{chips:[
-["What is an advisory firm?","p","What is a boutique transaction-advisory firm?","<p>A small firm that helps companies and investors complete deals: buying, selling, merging, raising capital.</p><p>Many deals run at once, and every message can carry confidential deal information. That is why a wrong recipient is a real risk, not a typo.</p>"],
-["Who is who","p","Who is who in the sample","<ul><li><b>Jordan Reyes</b> · deal coordinator, the primary user. Invented. Prepares the messages.</li><li><b>Dana Whitfield</b> · deal owner. Decides exceptions.</li><li><b>Pat and Alex</b> · on the Harbor deal team.</li><li><b>Sam Lee</b> · works for the client, but is not on the deal team.</li></ul><p class=\"note\">Jordan and Dana are invented examples. Pat, Alex and Sam receive the message and do not use the app.</p>"+L("See who is who in the FigJam",FJ)],
-["Jordan's day","p","Jordan's day (my assumption)","<p>Jordan prepares messages for several deals, on a phone, in a hurry. Working for the same client feels like permission to receive the message.</p><p class=\"note\">Assumption, not research. I did not interview real coordinators. This is why the phone-sized screen is the base view.</p>"+L("See the understanding board",FJ)],
-["Research · context only","p","Research: context, not proof","<ul><li><b>More than 50%</b> of error breaches were misdelivery: sending something to the wrong recipient. <small>Verizon DBIR 2024 (2023 data)</small></li><li><b>29%</b> said their business lost a client after an email went to the wrong person. <small>Tessian 2022, self-reported survey run by an email-security vendor</small></li></ul><p class=\"note\">Context, not proof for DealDesk. These are public reports or vendor surveys, and none is about boutique advisory firms. I did not test DealDesk with users.</p>"+L("Open the research in the FigJam",FJ)]
-],notes:"The customer is a boutique advisory firm. The primary user is Jordan, an invented deal coordinator who works fast. The risk is not a missing warning, it is a warning people learn to ignore. I used public reports as context only. I did not test with real coordinators."},
-2:{chips:[
-["Pencils before pixels","p","Pencils before pixels","<p>I drew the first screen by hand before opening Figma. It showed me I did not understand the context well enough yet.</p><p>So I went back to the roles and the brief rules, and only then moved to wireframes.</p>"+L("See the wireframes in the FigJam",FJ)],
-["Task flow","p","Task flow","<ul><li><b>1</b> Open the draft: project, recipients, review status</li><li><b>2</b> Inspect issues next to the person or sentence</li><li><b>3</b> Fix it, or ask the deal owner. Pending is not resolved</li><li><b>4</b> Check recipients, wording and approval</li><li><b>5</b> Simulated send and a short record</li></ul>"+L("See the task flow in the FigJam",FJ)],
-["What I assumed","p","Assumptions","<p>Phone first. A fixed rule, not AI, flags certainty wording. One exception request at a time is enough to show the pattern. Dark is the base theme.</p>"]
-],notes:"Before Figma I drew the first screen on paper. That showed me I needed to understand the roles first. These are assumptions, labeled as assumptions. The task flow has five steps."},
-3:{chips:[
-["A · Inline (chosen)","p","A · Inline review","<p>Issues appear in the message and in a sheet, next to the person or sentence they describe.</p><p class=\"note\">Trade-off: keeps context, but the screen is denser, so hierarchy has to carry it.</p>"],
-["B · Guided","p","B · Guided review","<p>A step-by-step review of each issue before Send.</p><p class=\"note\">Trade-off: a clearer sequence, but it adds steps to every message, even clean ones.</p>"],
-["Prevent only","p","Prevent only","<p>Never suggest people outside the deal team.</p><p class=\"note\">Removes most of the risk, but people still arrive by paste or reply. I kept it as the first layer, with detection behind it.</p>"],
-["What I took from B","p","The decision","<p>I kept A and took one thing from B: a separate sheet for asking the deal owner, because that is a different task from fixing the draft.</p><p>The guarantee sentence blocks. It is not a soft warning, and there is no \"send anyway\".</p><p class=\"note\">This is my judgment, not a tested result.</p>"+L("See the ideation in the FigJam",FJ)]
-],notes:"I compared inline review with a guided review. I chose inline because it keeps context, and took one idea from the guided option: a separate sheet to ask the owner. This is my judgment, not a tested result."},
-4:{chips:[
-["Status language","p","Status: word + mark + border","<ul><li><b>✕ BLOCKED</b> solid, thick. Fix it or ask the owner. Send off.</li><li><b>… PENDING</b> dashed. Requested, not approved. Send off.</li><li><b>↻ OUTDATED</b> dashed. The message changed after the check. Send off.</li><li><b>! UNAVAILABLE</b> dashed. The review could not run. Send off.</li><li><b>✓ READY</b> solid. Nothing blocks this version. Send on.</li></ul>"],
-["Who can fix what","p","Who can fix what","<ul><li><b>Sam is not on the deal team.</b> Jordan can remove Sam, with undo. Dana approves an exception.</li><li><b>\"Completion is guaranteed by 30 June.\"</b> Jordan rewrites from labeled sample wordings. Dana approves it as written.</li></ul>"],
-["Recognizing the project","p","Recognizing the active project","<p>Project Harbor and its mark sit in a fixed header on every screen, with the recipients under it. The name and mark carry the meaning, never color alone.</p>"],
-["Figma file","L",FG]
-],notes:"Warning, blocking and pending are told apart by words and structure, not only color. Every status has a word, a mark and a border style, and each says what happens to Send."},
-5:{chips:[
-["Ana, in detail","p","Expert review with Ana","<p>One UX designer with ten years in fintech and SaaS, from outside deal advisory. An expert review, <b>not user research</b>.</p><ul><li><b>Worked:</b> she found Harbor quickly and understood \"waiting for Dana\".</li><li><b>Did not:</b> Home felt overwhelming, \"update\" and \"draft\" sent her to the wrong tab, and a wrong tap had no way back.</li></ul><p class=\"note\">Pending, outdated and unavailable states were checked only by my own walkthrough.</p>"],
-["Exceptions","p","Exceptions","<p>An edit after READY makes the check OUTDATED. Send stays off. If the review is unavailable, the screen says UNAVAILABLE and the draft is saved. There is no \"send anyway\".</p>"],
-["What I checked myself","p","What I checked myself","<p>The sample scenario end to end, contrast on the dark theme, and that every status has a text label.</p><p class=\"note\">Not verified: light mode, disabled-state contrast, real assistive technology.</p>"]
-],notes:"I asked one expert, Ana, to use the prototype as Jordan. It is an expert review, not user research. It changed the Home and the wrong-tap recovery. The other states I checked myself."},
-6:{chips:[
-["Guarantee card","p","The main change: the guarantee card","<p>In the review, Ana had to close the sheet to remember which sentence to rewrite. The card now quotes \"Completion is guaranteed by 30 June\" and says why it needs approval. \"Ask Dana to approve\" stays visible under it.</p>"],
-["Remove Sam + Undo","p","Remove Sam + Undo","<p><b>Ana:</b> a misclick had no way back. Cancel now returns to the sheet that opened the picker, and pending cards offer Withdraw request.</p><p><b>My walkthrough:</b> Remove Sam had no undo. A toast now offers Undo.</p>"],
-["Hypothesis, not tested","p","Hypothesis, not tested","<p>A hamburger menu with an attention badge (a mark and a count, not color alone) replaces the avatar menu. It was not part of Ana's review.</p>"],
-["Limits","p","Remaining limits","<p>Simulated: review results, the owner reply, the send, undo and suggested wording. One expert walkthrough, no real coordinators, no measured results. Not verified: light mode, disabled contrast, real assistive technology.</p>"],
-["How I would validate","p","How I would validate","<ul><li><b>Who:</b> 3 to 6 people who prepare or approve messages. First in gray, then in color.</li><li><b>Five-second test:</b> which project, what needs attention, what first.</li><li><b>Three tasks, then the same three questions:</b> who receives this, what is approved, why is Send on or off.</li></ul><p class=\"note\">I did not build this test. I propose it. No target number.</p>"],
-["Next research question","p","Next research question","<p>What wording do deal owners accept for a sentence like \"Completion is guaranteed by 30 June\", and could owner-written templates help the coordinator avoid the block?</p>"]
-],notes:"One concrete iteration: the guarantee card. I separated what Ana found from what I found in my own walkthrough. The hamburger badge is my hypothesis, not tested. Then the limits, and how I would validate: three to six people, gray first, then color, with three questions. I propose it, I did not run it."},
-7:{chips:[
-["Human part","p","What I did myself","<p>Hand sketches, industry and user understanding, task flow, assumptions and every design decision. AI was support, and I reviewed everything it produced.</p>"],
-["Where AI helped","p","Where AI helped","<p>Claude: critical reviewer of the flow, copy and the brief. Figma tools: repetitive construction and consistency checks. Stitch and ChatGPT: explorations. Higgsfield: homepage media. Claude Code: the coded homepage. Granola: transcribed my feedback session.</p><p class=\"note\">Layout, hierarchy and states were my decisions.</p>"]
-],notes:"The human part was mine: sketches, understanding, flow, assumptions and every decision. AI was support, and I checked what it produced."}
+function L(t){return '<a class="go" href="'+FJ+'" target="_blank" rel="noopener">'+t+' ↗</a>'}
+var AI=["Where AI helped","<p>Claude: critical reviewer of the flow, copy and the brief. Figma tools: repetitive construction and consistency checks. Stitch and ChatGPT: explorations. Higgsfield: homepage media. Claude Code: the coded homepage. Granola: transcribed my feedback session.</p><p class='note'>Layout, hierarchy and states were my decisions. I reviewed everything AI produced.</p>"];
+var T={
+1:[
+["Customer","A boutique advisory firm","<p>A small firm that helps companies and investors complete deals: buying, selling, merging, raising capital.</p><p>Many deals run at once, and every message can carry confidential deal information. A wrong recipient is a real risk, not a typo.</p>"],
+["Primary user","Who is who in the sample","<ul><li><b>Jordan Reyes</b> · deal coordinator. Invented. Prepares the messages.</li><li><b>Dana Whitfield</b> · deal owner. Decides exceptions.</li><li><b>Pat and Alex</b> · on the Harbor deal team.</li><li><b>Sam Lee</b> · works for the client, not on the deal team.</li></ul><p class='note'>Pat, Alex and Sam receive the message. They do not use the app.</p>"+L("See who is who in the FigJam")],
+["Secondary user","Jordan's day (my assumption)","<p>Jordan prepares messages for several deals, on a phone, in a hurry. Working for the same client feels like permission to receive the message.</p><p class='note'>Assumption, not research. I did not interview real coordinators. This is why the phone-sized screen is the base view.</p>"+L("See the understanding board")],
+["Desired outcome","What success looks like","<p>Jordan understands the specific problem, acts on it, and knows if this version is ready, without relying on color alone.</p>"],
+["In the brief","The brief's sample","<p>Sam Lee works for the client but is not on the Harbor deal team, and the draft says “Completion is guaranteed by 30 June.” Two issues, two different people to fix them.</p>"]],
+2:[
+["Performed","What I read, as context","<ul><li><b>More than 50%</b> of error breaches were misdelivery: sending to the wrong recipient.<small>Verizon DBIR 2024 (2023 data)</small></li><li><b>29%</b> said their business lost a client after an email went to the wrong person.<small>Tessian 2022, self-reported survey run by an email-security vendor</small></li></ul><p class='note'>Context, not proof for DealDesk. Public reports and vendor surveys. I did not test DealDesk with users.</p>"+L("Open the research in the FigJam")],
+["Assumption","What I assumed","<p>Phone first. A fixed rule, not AI, flags certainty wording. One exception request at a time is enough to show the pattern. Dark is the base theme.</p><p class='note'>Labeled as assumptions, to confirm with real clients.</p>"],
+["Still to learn","What I still need to learn","<p>How many deals a coordinator really handles, what wording owners accept, and whether the status language is understood by people outside my circle.</p>"],
+["TASK FLOW","Task flow, step by step","<ul><li><b>1</b> Open the draft: project, recipients, review status</li><li><b>2</b> Inspect issues next to the person or sentence</li><li><b>3</b> Fix it, or ask the deal owner. Pending is not resolved</li><li><b>4</b> Check recipients, wording and approval</li><li><b>5</b> Simulated send and a short record</li></ul>"+L("See the task flow in the FigJam")],
+["@shot","Pencils before pixels","<p>I drew the first screen by hand before opening Figma. It showed me I did not understand the context well enough yet, so I went back to the roles and the brief rules before wireframes.</p>"+L("See the wireframes in the FigJam")]],
+3:[
+["A · Inline review","A · Inline review (chosen)","<p>Issues appear in the message and in a sheet, next to the person or sentence they describe.</p><p class='note'>Trade-off: keeps context, but the screen is denser, so hierarchy has to carry it.</p>"],
+["B · Guided review","B · Guided review","<p>A step-by-step review of each issue before Send.</p><p class='note'>Trade-off: a clearer sequence, but it adds steps to every message, even clean ones.</p>"],
+["Prevent only","Prevent only","<p>Never suggest people outside the deal team.</p><p class='note'>Removes most of the risk, but people still arrive by paste or reply. I kept it as the first layer, with detection behind it.</p>"],
+["DECISION","The decision","<p>I kept A and took one thing from B: a separate sheet for asking the deal owner, because that is a different task from fixing the draft.</p><p>The guarantee sentence blocks. There is no “send anyway”.</p><p class='note'>My judgment, not a tested result.</p>"+L("See the ideation in the FigJam")]],
+4:[
+["@st","Status: word + mark + border","<ul><li><b>✕ BLOCKED</b> solid, thick. Fix it or ask the owner. Send off.</li><li><b>… PENDING</b> dashed. Requested, not approved. Send off.</li><li><b>↻ OUTDATED</b> dashed. Changed after the check. Send off.</li><li><b>! UNAVAILABLE</b> dashed. Review could not run. Send off.</li><li><b>✓ READY</b> solid. Nothing blocks this version. Send on.</li></ul>"],
+["Word + mark","Never color alone","<p>Every status has a written word, a mark and a border style, and each says what happens to Send.</p>"],
+["Bottom sheets","Who can fix what","<ul><li><b>Sam is not on the deal team.</b> Jordan removes Sam, with undo. Dana approves an exception.</li><li><b>“Completion is guaranteed by 30 June.”</b> Jordan rewrites from labeled sample wordings. Dana approves it as written.</li></ul>"]],
+5:[
+["PerformedExpert review","Expert review with Ana","<p>One UX designer with ten years in fintech and SaaS, from outside deal advisory. An expert review, <b>not user research</b>.</p><ul><li><b>Worked:</b> she found Harbor quickly and understood “waiting for Dana”.</li><li><b>Did not:</b> Home felt overwhelming, “update” and “draft” sent her to the wrong tab, and a wrong tap had no way back.</li></ul><p class='note'>The final send is not in my notes; it goes to the next round.</p>"],
+["PerformedExceptions","Exceptions, checked by me","<p>An edit after READY makes the check OUTDATED and Send stays off. If the review is unavailable the draft is saved. There is no “send anyway”.</p><p class='note'>Pending, outdated and unavailable were checked in my own walkthrough, not in Ana's review.</p>"],
+["Responsive","Responsive","<p>The app is designed at 390 px, with a 1440 px adaptation of the review sheet. The homepage exists at 1440 and 390.</p>"],
+["Accessibility","Accessibility","<p>Focus notes on six screens. Contrast calculated by me.</p><p class='note'>Next steps: screen reader analysis and light mode.</p>"]],
+6:[
+["Remove Sam now","What changed, and from whom","<p><b>Ana:</b> a misclick had no way back. Cancel now returns to the sheet that opened the picker, and pending cards offer Withdraw request.</p><p><b>My own walkthrough:</b> Remove Sam had no undo. A toast now offers Undo.</p>"],
+["Assumption · not tested","Remaining limits","<p>Simulated: review results, the owner reply, the send, undo and suggested wording. One expert walkthrough, no real coordinators, no measured results.</p><p class='note'>Not verified: light mode, disabled-state contrast, real assistive technology.</p>"],
+["Next research question","Next research question","<p>What wording do deal owners accept for a sentence like “Completion is guaranteed by 30 June”, and could owner-written templates help the coordinator avoid the block?</p>"],
+["How I'd validate","How I would validate","<ul><li><b>Who:</b> 3 to 6 people who prepare or approve messages. First in gray, then in color.</li><li><b>Five-second test:</b> which project, what needs attention, what first.</li><li><b>Three tasks, then the same questions:</b> who receives this, what is approved, why is Send on or off.</li></ul><p class='note'>I did not build this test. I propose it. No target number.</p>"]],
+7:[
+["Checked by me","What I checked myself","<p>The sample scenario end to end, contrast on the dark theme, and that every status has a text label.</p><p class='note'>Not verified: light mode, disabled-state contrast, real assistive technology.</p>"],
+["Claude","@ai",""],["Claude Code","@ai",""],["Figma","@ai",""],["Stitch","@ai",""],["ChatGPT","@ai",""],["Higgsfield","@ai",""],["21st","@ai",""],["Granola","@ai",""],["Cloudflare","@ai",""],["GitHub","@ai",""]]
 };
 var stage=document.getElementById("stage");if(!stage)return;
 var slides=[].slice.call(stage.querySelectorAll(".slide"));
-var STEP=[-1,0,0,1,1,2,2,3],STEPS=["Understand","Design","Test","Deliver"];
-var pop=document.createElement("div");pop.className="pop";pop.setAttribute("role","dialog");pop.setAttribute("aria-label","Explore this slide");
-pop.innerHTML='<div class="panel"><button class="x2" type="button">Close</button><div class="pb"></div></div>';
-stage.appendChild(pop);
-var pb=pop.querySelector(".pb"),eb=document.getElementById("expBtn");
+var tip=document.createElement("div");tip.className="tip";tip.setAttribute("role","tooltip");stage.appendChild(tip);
+var cur=null,timer=null;
+function norm(t){return t.replace(/\s+/g," ").trim()}
+function find(s,key){
+ if(key==="@shot")return [].slice.call(s.querySelectorAll(".shot"))[0];
+ var all=[].slice.call(s.querySelectorAll(".glass,.st,.shot")),m=null;
+ if(key==="@st")return s.querySelector(".st");
+ all.forEach(function(e){if(norm(e.textContent).indexOf(key)===0&&(!m||m.contains(e)))m=e});return m}
+slides.forEach(function(s,i){(T[i]||[]).forEach(function(t){
+ var el=find(s,t[0]);if(!el||el.dataset.tip)return;
+ var title=t[1],html=t[2];if(title==="@ai"){title=AI[0];html=AI[1]}
+ if(t[0]==="@st"){[].slice.call(s.querySelectorAll(".st")).forEach(function(e){e.classList.add("tipped");e.dataset.tip=1;bind(e,title,html)});return}
+ el.classList.add("tipped");el.dataset.tip=1;bind(el,title,html)})});
+function sc(){return stage.getBoundingClientRect().width/1920}
+function place(el){var k=sc(),sr=stage.getBoundingClientRect(),r=el.getBoundingClientRect();
+ var x=(r.left-sr.left)/k,y=(r.top-sr.top)/k,w=r.width/k,h=r.height/k,th=tip.offsetHeight,tw=560;
+ var left=Math.min(Math.max(40,x+w/2-tw/2),1920-40-tw);
+ var top=y+h+14; if(top+th>1080-24)top=y-th-14; if(top<110)top=Math.max(110,1080-24-th);
+ tip.style.left=left+"px";tip.style.top=top+"px"}
+function show(el,title,html,pin){clearTimeout(timer);tip.classList.toggle("pin",!!pin);tip.innerHTML="<h4>"+title+"</h4>"+html;tip.classList.add("on");cur=el;place(el)}
+function hide(){tip.classList.remove("on","pin");cur=null}
+function later(){if(tip.classList.contains("pin"))return;clearTimeout(timer);timer=setTimeout(hide,280)}
+function bind(el,title,html){
+ el.setAttribute("tabindex","0");
+ el.addEventListener("mouseenter",function(){if(matchMedia("(hover:hover)").matches)show(el,title,html)});
+ el.addEventListener("mouseleave",later);
+ el.addEventListener("focus",function(){show(el,title,html)});el.addEventListener("blur",later);
+ el.addEventListener("click",function(e){if(e.target.closest("a"))return;cur===el&&tip.classList.contains("pin")?hide():show(el,title,html,true)})}
+document.addEventListener("click",function(e){if(tip.classList.contains("pin")&&!e.target.closest(".tip,.tipped"))hide()});
+
+tip.addEventListener("wheel",function(e){e.stopPropagation()},{passive:true});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&tip.classList.contains("on")){hide();e.stopImmediatePropagation()}},true);
 function curI(){for(var i=0;i<slides.length;i++)if(slides[i].classList.contains("active"))return i;return 0}
-function thread(){var k=STEP[curI()];if(k<0)return"";return'<div class="thread">'+STEPS.map(function(n,i){return'<span'+(i===k?' class="on"':'')+'>'+n+'</span>'}).join("")+'</div>'}
-function show(h){pb.innerHTML=thread()+h;pop.classList.add("open");eb.classList.add("on");eb.setAttribute("aria-expanded","true")}
-function closeP(){pop.classList.remove("open");eb.classList.remove("on");eb.setAttribute("aria-expanded","false")}
-function list(){var d=D[curI()];if(!d)return;var h='<h3>Explore this slide</h3><div class="items">';
-d.chips.forEach(function(c,k){h+=c[1]==="L"?'<a class="it link" href="'+c[2]+'" target="_blank" rel="noopener">'+c[0]+'</a>':'<button class="it" type="button" data-k="'+k+'">'+c[0]+'</button>'});
-h+='<button class="it say" type="button" data-say="1">What I say (script)</button></div>';show(h)}
-function detail(k){var c=D[curI()].chips[k];show('<button class="back" type="button" data-back="1">\u2190 Back</button><h3>'+c[2]+'</h3>'+c[3])}
-function say(){var d=D[curI()];show('<button class="back" type="button" data-back="1">\u2190 Back</button><h3>What I say</h3><p class="say-t">'+d.notes+'</p><button class="hide" type="button" data-hide="1">Hide script</button>')}
-pop.addEventListener("click",function(e){e.stopPropagation();var t=e.target.closest("[data-k],[data-back],[data-say],[data-hide],.x2");if(!t)return;
-if(t.classList.contains("x2")||t.dataset.hide)closeP();else if(t.dataset.back)list();else if(t.dataset.say)say();else detail(+t.dataset.k)});
-pop.addEventListener("wheel",function(e){e.stopPropagation()},{passive:true});
-pop.addEventListener("touchstart",function(e){e.stopPropagation()},{passive:true});pop.addEventListener("touchend",function(e){e.stopPropagation()},{passive:true});
-eb.addEventListener("click",function(e){e.stopPropagation();pop.classList.contains("open")?closeP():list()});
-document.addEventListener("keydown",function(e){
-if(e.key==="Escape"&&pop.classList.contains("open")){closeP();e.stopImmediatePropagation();return}
-if((e.key==="n"||e.key==="N"||e.key==="e"||e.key==="E")&&!e.metaKey&&!e.ctrlKey&&!e.altKey){if(pop.classList.contains("open"))closeP();else if(/n/i.test(e.key))say();else list()}
-},true);
-var last=curI();var mo=new MutationObserver(function(){var c=curI();if(c!==last){last=c;closeP()}});
+var last=curI();var mo=new MutationObserver(function(){var c=curI();if(c!==last){last=c;hide()}});
 slides.forEach(function(s){mo.observe(s,{attributes:true,attributeFilter:["class"]})});
 })();
 </script>
