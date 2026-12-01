@@ -124,6 +124,7 @@ p,li{font-size:28px;line-height:1.38}
 .sc .phone{width:100%;border-radius:26px}
 .sc .n{font:800 22px/1 var(--f);color:var(--sky);letter-spacing:.06em;margin:16px 0 8px}
 .sc .l{font:600 24px/1.2 var(--f);letter-spacing:-.01em}
+.sc .hn{font:600 17px/1.2 var(--f);color:var(--sky);margin-top:10px;opacity:.95}
 .sc .st{margin-top:12px;font-size:18px;padding:9px 12px}
 
 /* tools */
@@ -206,20 +207,6 @@ p,li{font-size:28px;line-height:1.38}
 .film:hover img{transform:scale(1.04);opacity:1}
 .film span{position:absolute;left:14px;bottom:14px;font:700 21px var(--f);padding:9px 16px;border-radius:999px;background:rgba(8,10,40,.78);color:#fff}
 .film::before{content:'';position:absolute;z-index:2;left:50%;top:44%;width:64px;height:64px;margin:-32px;border-radius:50%;background:rgba(255,255,255,.9);clip-path:none;opacity:.0}
-/* ===== hover cards: explain a card without leaving the slide ===== */
-.tipped{position:relative;cursor:help}
-.tipped::after{content:'i';position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 18px var(--f);color:#fff;background:rgba(143,176,255,.28);border:1.5px solid rgba(143,176,255,.6);z-index:3;transition:background .25s}
-.tipped:hover::after{background:var(--violet)}
-.tip{position:absolute;z-index:70;width:560px;padding:26px 30px 24px;border-radius:26px;background:rgba(14,16,64,.95);border:1.5px solid var(--glass-b);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);box-shadow:0 26px 80px rgba(0,0,0,.55);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .22s,transform .22s var(--ease)}
-.tip.on{opacity:1;transform:none}
-.tip.pin{pointer-events:auto;cursor:grab;touch-action:none}
-.tip.pin::before{content:"Drag to move \00b7 Esc to close";position:absolute;top:-30px;left:6px;font:600 15px var(--f);opacity:.7}
-.tip h4{font:700 28px/1.15 var(--f);letter-spacing:-.02em;margin-bottom:12px}
-.tip p,.tip li{font-size:21px;line-height:1.38;margin-bottom:10px}
-.tip ul{list-style:none;display:grid;gap:8px}
-.tip li{padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.12)}
-.tip li b{color:var(--sky)}
-.tip small{display:block;font:500 16px var(--f);opacity:.7;margin-top:3px}
 .tip .note{font-size:17px;opacity:.78;margin-top:10px}
 .tip .go{display:inline-flex;margin-top:8px;font:700 17px/1 var(--f);padding:11px 18px;border-radius:999px;background:linear-gradient(100deg,var(--blue),var(--violet));color:#fff;text-decoration:none}
 </style>
@@ -301,7 +288,7 @@ p,li{font-size:28px;line-height:1.38}
     <h2 class="rv" style="--d:1">Three people. <em>One message.</em></h2>
     <p class="rv" style="--d:2;font-size:27px;margin-top:14px;opacity:.85">DealDesk is a workspace for boutique transaction-advisory firms, which help companies and investors complete deals.</p>
     <div class="row" style="margin-top:30px;gap:20px;align-items:stretch">
-      <div class="glass card rv" style="--d:3;flex:1.25;display:flex;flex-direction:column;gap:10px;background:linear-gradient(135deg,rgba(62,99,245,.3),rgba(105,65,225,.24))"><span class="ev did" style="align-self:flex-start">PRIMARY USER</span><h3 style="font-size:40px;margin:6px 0 0">Jordan Reyes</h3><div style="font:600 24px/1.2 var(--f);color:var(--sky)">Deal coordinator · invented example</div><p style="font-size:25px;line-height:1.36;margin:6px 0 0">Prepares messages for several deals at once. Careful, but in a hurry. Fears sending something wrong, or a block that doesn't explain itself.</p></div>
+      <div class="glass card rv" style="--d:3;flex:1.25;display:flex;flex-direction:column;gap:10px;background:linear-gradient(135deg,rgba(62,99,245,.3),rgba(105,65,225,.24))"><span class="ev did" style="align-self:flex-start">PRIMARY USER</span><h3 style="font-size:40px;margin:6px 0 0">Jordan Reyes</h3><div style="font:600 24px/1.2 var(--f);color:var(--sky)">Deal coordinator · invented example</div><p style="font-size:25px;line-height:1.36;margin:6px 0 0">Prepares messages for several deals at once. Careful, but in a hurry. Fears sending something wrong, or a block that doesn't explain itself. Working for the same client feels like permission to receive the message.</p></div>
       <div class="glass card rv" style="--d:4;flex:1;display:flex;flex-direction:column;gap:10px;"><span class="ev nxt" style="align-self:flex-start">SECONDARY USER</span><h3 style="font-size:40px;margin:6px 0 0">Dana Whitfield</h3><div style="font:600 24px/1.2 var(--f);color:var(--sky)">Deal owner</div><p style="font-size:25px;line-height:1.36;margin:6px 0 0">Decides exceptions. Short on time. Fears approving without context. The coordinator can ask, never approve.</p></div>
       <div class="glass card rv" style="--d:5;flex:1;display:flex;flex-direction:column;gap:10px;"><span class="ev nxt" style="align-self:flex-start">CUSTOMER</span><h3 style="font-size:40px;margin:6px 0 0">Marina Alvarado</h3><div style="font:600 24px/1.2 var(--f);color:var(--sky)">Managing partner</div><p style="font-size:25px;line-height:1.36;margin:6px 0 0">Evaluates the product. Wants fewer avoidable errors and decisions she can trace.</p></div>
     </div>
@@ -314,16 +301,16 @@ p,li{font-size:28px;line-height:1.38}
   <!-- 1b RESEARCH, PROBLEM, OUTCOME -->
   <section class="slide" data-title="Research, problem, outcome" data-bg="30,-20,40,40,50,20">
     <div class="kick rv"><b>02</b> Research, problem and desired outcome</div>
-    <h2 class="rv" style="--d:1">The risk isn't a missing warning. <em>It's a warning people learn to ignore.</em></h2>
+    <h2 class="rv" style="--d:1">Too many warnings, and people stop reading them. <em>So each one has to be rare and specific.</em></h2>
     <div class="row" style="margin-top:36px;gap:22px;flex:1;min-height:0">
       <div class="col" style="flex:1.1;gap:18px;min-height:0">
         <div class="glass card rv" style="--d:2;padding:26px 30px"><span class="ev did">What I did</span><h3 style="font-size:32px;margin:14px 0 8px">A light benchmark of similar tools</h3><p style="font-size:24px;line-height:1.36">Misdirected-email warnings, mail DLP, approvals that expire, communications compliance, data rooms. Used as <b>context, not proof</b>. I tested none of them.</p></div>
-        <div class="glass card rv" style="--d:3;padding:26px 30px;flex:1"><span class="ev nxt">Public reports · hover</span><h3 style="font-size:32px;margin:14px 0 8px">Why a wrong recipient matters</h3><p style="font-size:24px;line-height:1.36">Verizon DBIR and Tessian, read as context only. I did not test DealDesk with users.</p></div>
+        <div class="glass card rv" style="--d:3;padding:26px 30px;flex:1"><span class="ev nxt">Context only</span><h3 style="font-size:32px;margin:14px 0 8px">Why a wrong recipient matters</h3><p style="font-size:24px;line-height:1.36">Verizon DBIR and Tessian, read as context only. I did not test DealDesk with users.</p></div>
       </div>
       <div class="col" style="flex:1;gap:18px;min-height:0">
         <div class="glass card rv eq" style="--d:3;flex:1.35"><span class="ev did">Lessons I took</span><ul style="list-style:none;display:grid;gap:6px;margin-top:8px;font-size:22px;line-height:1.25"><li>Warn at the place and moment, with the reason.</li><li>A severity ladder: warning, block, pending.</li><li>Tie approval to the exact version reviewed.</li></ul></div>
         <div class="glass card rv eq" style="--d:4"><span class="ev ass">The problem</span><p style="font-size:26px;line-height:1.36;margin-top:12px">Generic warnings get dismissed. An edit after the review can make a checked draft unsafe again.</p></div>
-        <div class="glass card rv eq" style="--d:5;background:linear-gradient(135deg,rgba(62,99,245,.3),rgba(105,65,225,.24))"><span class="ev nxt">Desired outcome</span><p style="font-size:26px;line-height:1.36;margin-top:12px">Jordan understands the problem, acts on it, and knows if this version is ready, without relying on color alone.</p></div>
+        <div class="glass card rv eq" style="--d:5;background:linear-gradient(135deg,rgba(62,99,245,.3),rgba(105,65,225,.24))"><span class="ev nxt">Desired outcome</span><p style="font-size:26px;line-height:1.36;margin-top:12px">Jordan sends the right message to the right people, and always knows why a message is ready or blocked.</p></div>
       </div>
     </div>
   </section>
@@ -388,41 +375,31 @@ p,li{font-size:28px;line-height:1.38}
     </div>
   </section>
 
-  <!-- 3b PRINCIPLES -->
-  <section class="slide" data-title="UX principles behind the design" data-bg="20,-30,50,35,60,40">
-    <div class="kick rv"><b>06</b> What backed my decisions</div>
-    <h2 class="rv" style="--d:1">Nielsen's heuristics and UX laws, <em>in the design.</em></h2>
-    <div style="margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px"><div class="glass card rv" style="--d:2;padding:20px 24px;display:flex;flex-direction:column;gap:8px"><div style="font:700 25px/1.15 var(--f);color:var(--sky)">Visibility of system status</div><p style="font-size:22px;line-height:1.32;margin:0">Status chip and banner first. States in words: PENDING, OUTDATED, READY.</p></div><div class="glass card rv" style="--d:2;padding:20px 24px;display:flex;flex-direction:column;gap:8px"><div style="font:700 25px/1.15 var(--f);color:var(--sky)">Error prevention</div><p style="font-size:22px;line-height:1.32;margin:0">Suggestions only from the deal team. Send stays off until the review passes.</p></div><div class="glass card rv" style="--d:3;padding:20px 24px;display:flex;flex-direction:column;gap:8px"><div style="font:700 25px/1.15 var(--f);color:var(--sky)">User control and freedom</div><p style="font-size:22px;line-height:1.32;margin:0">Undo after Remove Sam. Cancel always goes back. Withdraw a request.</p></div><div class="glass card rv" style="--d:3;padding:20px 24px;display:flex;flex-direction:column;gap:8px"><div style="font:700 25px/1.15 var(--f);color:var(--sky)">Recognition over recall</div><p style="font-size:22px;line-height:1.32;margin:0">Each recipient is labeled. The guarantee card quotes the sentence.</p></div><div class="glass card rv" style="--d:4;padding:20px 24px;display:flex;flex-direction:column;gap:8px"><div style="font:700 25px/1.15 var(--f);color:var(--sky)">Help users recover</div><p style="font-size:22px;line-height:1.32;margin:0">Every block says why and gives the next step.</p></div><div class="glass card rv" style="--d:4;padding:20px 24px;display:flex;flex-direction:column;gap:8px"><div style="font:700 25px/1.15 var(--f);color:var(--sky)">Minimalist design · Hick</div><p style="font-size:22px;line-height:1.32;margin:0">A chat-first Home. Four default reasons plus Other.</p></div><div class="glass card rv" style="--d:5;padding:20px 24px;display:flex;flex-direction:column;gap:8px"><div style="font:700 25px/1.15 var(--f);color:var(--sky)">Fitts · Jakob</div><p style="font-size:22px;line-height:1.32;margin:0">Primary action in a bottom bar, 44 px targets. Bottom sheets, a familiar pattern.</p></div><div class="glass card rv" style="--d:5;padding:20px 24px;display:flex;flex-direction:column;gap:8px"><div style="font:700 25px/1.15 var(--f);color:var(--sky)">Information scent</div><p style="font-size:22px;line-height:1.32;margin:0">The main button says "Review message", never "Send".</p></div></div>
-    <div class="row" style="margin-top:22px;gap:20px;align-items:stretch">
-      <div class="glass card rv" style="--d:7;flex:1.4;padding:20px 28px;display:flex;align-items:center"><p style="font-size:24px;line-height:1.38;margin:0"><b>Support:</b> Claude as a critical reviewer, plus a UX skill built on Jakob Nielsen's articles.</p></div>
-      <div class="glass card rv" style="--d:8;flex:1;padding:20px 28px;display:flex;align-items:center"><p style="font-size:24px;line-height:1.38;margin:0">Backed by principles, <b>not tested with users</b>.</p></div>
-    </div>
-  </section>
 
   <!-- 4 FINAL DESIGN -->
   <section class="slide" data-title="Final design, start to finish" data-bg="35,-30,-25,30,75,50" style="padding-bottom:84px">
-    <div class="kick rv"><b>07</b> Final hierarchy, interactions and visual decisions</div>
+    <div class="kick rv"><b>06</b> Final hierarchy, interactions and visual decisions</div>
     <h2 class="rv" style="--d:1">The sample scenario, <em>start to finish.</em></h2>
-    <div class="strip" style="margin-top:34px">
-      <div class="sc rv" style="--d:2"><div class="phone" data-zoom="{{home}}"><img src="{{home}}" alt="Home composer"></div><div class="n">01 OPEN</div><div class="l">Home is the composer</div></div>
-      <div class="sc rv" style="--d:3"><div class="phone" data-zoom="{{people}}"><img src="{{people}}" alt="@ lists who is on the deal team"></div><div class="n">02 ADD</div><div class="l">@ shows who belongs</div></div>
-      <div class="sc rv" style="--d:4"><div class="phone" data-zoom="{{review}}"><img src="{{review}}" alt="Issues marked on the words"></div><div class="n">03 REVIEW</div><div class="l">Issues sit on the words</div><span class="st blocked">BLOCKED</span></div>
-      <div class="sc rv" style="--d:5"><div class="phone" data-zoom="{{fix}}"><img src="{{fix}}" alt="Two things to fix"></div><div class="n">04 FIX</div><div class="l">Each issue, its action</div></div>
-      <div class="sc rv" style="--d:6"><div class="phone" data-zoom="{{wording}}"><img src="{{wording}}" alt="Labeled wording options"></div><div class="n">05 REWRITE</div><div class="l">Labeled wordings</div></div>
-      <div class="sc rv" style="--d:7"><div class="phone" data-zoom="{{waiting}}"><img src="{{waiting}}" alt="Pending request to Dana"></div><div class="n">06 ASK DANA</div><div class="l">Pending is not approved</div><span class="st pending">PENDING</span></div>
-      <div class="sc rv" style="--d:8"><div class="phone" data-zoom="{{ready}}"><img src="{{ready}}" alt="Ready state"></div><div class="n">07 READY</div><div class="l">One last check</div><span class="st ready">READY</span></div>
+    <div class="strip" style="margin-top:20px">
+      <div class="sc rv" style="--d:2"><div class="phone" data-zoom="{{home}}"><img src="{{home}}" alt="Home composer"></div><div class="n">01 OPEN</div><div class="l">Home is the composer</div><div class="hn">Hick · minimalist: a chat-first Home</div></div>
+      <div class="sc rv" style="--d:3"><div class="phone" data-zoom="{{people}}"><img src="{{people}}" alt="@ lists who is on the deal team"></div><div class="n">02 ADD</div><div class="l">@ shows who belongs</div><div class="hn">Error prevention: suggestions only from the deal team</div></div>
+      <div class="sc rv" style="--d:4"><div class="phone" data-zoom="{{review}}"><img src="{{review}}" alt="Issues marked on the words"></div><div class="n">03 REVIEW</div><div class="l">Issues sit on the words</div><div class="hn">Visibility of status: chip and banner first</div><span class="st blocked">BLOCKED</span></div>
+      <div class="sc rv" style="--d:5"><div class="phone" data-zoom="{{fix}}"><img src="{{fix}}" alt="Two things to fix"></div><div class="n">04 FIX</div><div class="l">Each issue, its action</div><div class="hn">Help users recover: every block says why</div></div>
+      <div class="sc rv" style="--d:6"><div class="phone" data-zoom="{{wording}}"><img src="{{wording}}" alt="Labeled wording options"></div><div class="n">05 REWRITE</div><div class="l">Labeled wordings</div><div class="hn">Recognition over recall: the sentence is quoted</div></div>
+      <div class="sc rv" style="--d:7"><div class="phone" data-zoom="{{waiting}}"><img src="{{waiting}}" alt="Pending request to Dana"></div><div class="n">06 ASK DANA</div><div class="l">Pending is not approved</div><div class="hn">User control: withdraw a request</div><span class="st pending">PENDING</span></div>
+      <div class="sc rv" style="--d:8"><div class="phone" data-zoom="{{ready}}"><img src="{{ready}}" alt="Ready state"></div><div class="n">07 READY</div><div class="l">One last check</div><div class="hn">Information scent: "Review message", not "Send"</div><span class="st ready">READY</span></div>
       <div class="sc rv" style="--d:9"><div class="phone" data-zoom="{{sent}}"><img src="{{sent}}" alt="Sent, simulated"></div><div class="n">08 SENT</div><div class="l">A short record. Simulated.</div></div>
     </div>
-    <div class="row rv" style="--d:10;margin-top:26px;gap:18px">
-      <div class="glass" style="flex:1;padding:18px 24px;display:flex;gap:16px;align-items:center;border-radius:22px"><div class="ic sm"><svg class="i"><use href="#i-eye"/></svg></div><span style="font:600 24px/1.25 var(--f)">Word + mark + border. Never color alone.</span></div>
-      <div class="glass" style="flex:1;padding:18px 24px;display:flex;gap:16px;align-items:center;border-radius:22px"><div class="ic sm"><svg class="i"><use href="#i-layers"/></svg></div><span style="font:600 24px/1.25 var(--f)">Bottom sheets keep the draft in view.</span></div>
-      <div class="glass" style="flex:1;padding:18px 24px;display:flex;gap:16px;align-items:center;border-radius:22px"><div class="ic sm"><svg class="i"><use href="#i-spark"/></svg></div><span style="font:600 24px/1.25 var(--f)">One violet accent. Inter. No AI imagery in the app.</span></div>
+    <div class="row rv" style="--d:10;margin-top:14px;gap:18px">
+      <div class="glass" style="flex:1;padding:12px 22px;display:flex;gap:16px;align-items:center;border-radius:22px"><div class="ic sm"><svg class="i"><use href="#i-eye"/></svg></div><span style="font:600 20px/1.25 var(--f)">Visibility of status: word + mark + border, never color alone.</span></div>
+      <div class="glass" style="flex:1;padding:12px 22px;display:flex;gap:16px;align-items:center;border-radius:22px"><div class="ic sm"><svg class="i"><use href="#i-layers"/></svg></div><span style="font:600 20px/1.25 var(--f)">Fitts · Jakob: bottom bar, 44 px targets, familiar bottom sheets.</span></div>
+      <div class="glass" style="flex:1;padding:12px 22px;display:flex;gap:16px;align-items:center;border-radius:22px"><div class="ic sm"><svg class="i"><use href="#i-spark"/></svg></div><span style="font:600 20px/1.25 var(--f)">Nielsen heuristics and UX laws back this. Not tested with users.</span></div>
     </div>
   </section>
 
   <!-- 7b LANDING + MOTION -->
   <section class="slide" data-title="Landing page, motion and video" data-bg="45,-10,-30,50,40,65">
-    <div class="kick rv"><b>08</b> Beyond the brief: the homepage, the motion and the films</div>
+    <div class="kick rv"><b>07</b> Beyond the brief: the homepage, the motion and the films</div>
     <h2 class="rv" style="--d:1">From references to a <em>cinematic page.</em></h2>
     <div class="row" style="margin-top:32px;gap:14px;align-items:stretch"><div class="glass card rv" style="--d:2;flex:1;padding:20px 22px;display:flex;flex-direction:column;gap:8px"><div style="font:700 20px var(--f);color:var(--sky)">1</div><div style="font:700 25px/1.15 var(--f)">References</div><p style="font-size:21px;line-height:1.3;margin:0">16 visual references: a ghost word behind the phone, floating glass, a phone in hand.</p></div><div class="glass card rv" style="--d:3;flex:1;padding:20px 22px;display:flex;flex-direction:column;gap:8px"><div style="font:700 20px var(--f);color:var(--sky)">2</div><div style="font:700 25px/1.15 var(--f)">Figma</div><p style="font-size:21px;line-height:1.3;margin:0">Pages and states designed first, with one motion note per section.</p></div><div class="glass card rv" style="--d:4;flex:1;padding:20px 22px;display:flex;flex-direction:column;gap:8px"><div style="font:700 20px var(--f);color:var(--sky)">3</div><div style="font:700 25px/1.15 var(--f)">Higgsfield · Seedance 2.5</div><p style="font-size:21px;line-height:1.3;margin:0">Hands and a phone with a blank screen. I overlaid the real Figma screen: AI redraws UI text badly.</p></div><div class="glass card rv" style="--d:5;flex:1;padding:20px 22px;display:flex;flex-direction:column;gap:8px"><div style="font:700 20px var(--f);color:var(--sky)">4</div><div style="font:700 25px/1.15 var(--f)">Claude Code · 21st.dev</div><p style="font-size:21px;line-height:1.3;margin:0">Built the page from my Figma design and used component references for the motion.</p></div><div class="glass card rv" style="--d:6;flex:1;padding:20px 22px;display:flex;flex-direction:column;gap:8px"><div style="font:700 20px var(--f);color:var(--sky)">5</div><div style="font:700 25px/1.15 var(--f)">Hyperframes</div><p style="font-size:21px;line-height:1.3;margin:0">The walkthrough video, built from HTML to MP4 with my voice and screen recordings.</p></div></div>
     <div class="row" style="margin-top:22px;gap:18px;align-items:stretch;flex:1;min-height:0">
@@ -433,7 +410,7 @@ p,li{font-size:28px;line-height:1.38}
 
   <!-- 5 CHECKS -->
   <section class="slide" data-title="Checks" data-bg="-15,10,50,50,10,-10">
-    <div class="kick rv"><b>09</b> Checks: core task, exception, responsive, accessibility</div>
+    <div class="kick rv"><b>08</b> Checks: core task, exception, responsive, accessibility</div>
     <h2 class="rv" style="--d:1">Could another person <em>find the next action?</em></h2>
     <div class="row" style="margin-top:34px;gap:22px;flex:1;min-height:0">
       <div class="glass card rv" style="--d:2;flex:1.5;padding:28px 32px;display:flex;flex-direction:column">
@@ -462,7 +439,7 @@ p,li{font-size:28px;line-height:1.38}
 
   <!-- 6 ITERATION + LIMITS -->
   <section class="slide" data-title="Iteration, limits, next" data-bg="60,-25,-10,30,35,70">
-    <div class="kick rv"><b>10</b> One iteration, limits and the next research question</div>
+    <div class="kick rv"><b>09</b> One iteration, limits and the next research question</div>
     <h2 class="rv" style="--d:1">Ana's wrong tap had no way back. <em>Now it does.</em></h2>
     <div class="row" style="margin-top:34px;gap:22px;flex:1;min-height:0">
       <div class="col" style="flex:1.2;gap:16px;min-height:0">
@@ -607,56 +584,6 @@ p,li{font-size:28px;line-height:1.38}
   setTimeout(start,1500);
 })();
 </script>
-<script>
-/* hover cards: hover (or tap) a marked card to read the detail; nothing to click, nothing to open */
-(function(){
-var FJ="https://www.figma.com/board/1eAfrWpTDN2GHfqX1joCZF/Futureproofing-Challenge---DealDesk";
-function L(t){return '<a class="go" href="'+FJ+'" target="_blank" rel="noopener">'+t+' ↗</a>'}
-var T={
-1:[["PRIMARY USER","Jordan's day (my assumption)","<p>Jordan works on a phone, between several deals, in a hurry. Working for the same client feels like permission to receive the message.</p><p class='note'>This is my assumption, not in the brief. I did not interview real coordinators, and it is why the phone-sized screen is the base view.</p>"+L("See the understanding board")]],
-2:[["Public reports","Public reports: context, not proof","<ul><li><b>More than 50%</b> of error breaches were misdelivery: sending something to the wrong recipient.<small>Verizon DBIR 2024 (2023 data)</small></li><li><b>29%</b> said their business lost a client after an email went to the wrong person.<small>Tessian 2022, a self-reported survey run by an email-security vendor</small></li></ul><p class='note'>Public reports and vendor surveys, none about boutique advisory firms. I did not test DealDesk with users.</p>"+L("Open the research in the FigJam")]]
-};
-var stage=document.getElementById("stage");if(!stage)return;
-var slides=[].slice.call(stage.querySelectorAll(".slide"));
-var tip=document.createElement("div");tip.className="tip";tip.setAttribute("role","tooltip");stage.appendChild(tip);
-var cur=null,timer=null;
-function norm(t){return t.replace(/\s+/g," ").trim()}
-function find(s,key){
- if(key==="@shot")return [].slice.call(s.querySelectorAll(".shot"))[0];
- var all=[].slice.call(s.querySelectorAll(".glass,.st,.shot")),m=null;
- if(key==="@st")return s.querySelector(".st");
- all.forEach(function(e){if(norm(e.textContent).indexOf(key)===0&&(!m||m.contains(e)))m=e});return m}
-slides.forEach(function(s,i){(T[i]||[]).forEach(function(t){
- var el=find(s,t[0]);if(!el||el.dataset.tip)return;
- var title=t[1],html=t[2];if(title==="@ai"){title=AI[0];html=AI[1]}
- if(t[0]==="@st"){[].slice.call(s.querySelectorAll(".st")).forEach(function(e){e.classList.add("tipped");e.dataset.tip=1;bind(e,title,html)});return}
- el.classList.add("tipped");el.dataset.tip=1;bind(el,title,html)})});
-function sc(){return stage.getBoundingClientRect().width/1920}
-function place(el){var k=sc(),sr=stage.getBoundingClientRect(),r=el.getBoundingClientRect();
- var x=(r.left-sr.left)/k,y=(r.top-sr.top)/k,w=r.width/k,h=r.height/k,th=tip.offsetHeight,tw=560;
- var left=Math.min(Math.max(40,x+w/2-tw/2),1920-40-tw);
- var top=y+h+14; if(top+th>1080-24)top=y-th-14; if(top<110)top=Math.max(110,1080-24-th);
- tip.style.left=left+"px";tip.style.top=top+"px"}
-function show(el,title,html,pin){clearTimeout(timer);tip.classList.toggle("pin",!!pin);tip.innerHTML="<h4>"+title+"</h4>"+html;tip.classList.add("on");cur=el;place(el)}
-function hide(){tip.classList.remove("on","pin");cur=null}
-function later(){if(tip.classList.contains("pin"))return;clearTimeout(timer);timer=setTimeout(hide,280)}
-function bind(el,title,html){
- el.setAttribute("tabindex","0");
- el.addEventListener("mouseenter",function(){if(matchMedia("(hover:hover)").matches)show(el,title,html)});
- el.addEventListener("mouseleave",later);
- el.addEventListener("focus",function(){show(el,title,html)});el.addEventListener("blur",later);
- el.addEventListener("click",function(e){if(e.target.closest("a"))return;cur===el&&tip.classList.contains("pin")?hide():show(el,title,html,true)})}
-document.addEventListener("click",function(e){if(tip.classList.contains("pin")&&!e.target.closest(".tip,.tipped"))hide()});
 
-var dr=null;tip.addEventListener("pointerdown",function(e){if(!tip.classList.contains("pin"))return;if(e.target.closest("a"))return;var k=sc();dr={x:e.clientX,y:e.clientY,l:parseFloat(tip.style.left),t:parseFloat(tip.style.top),k:k};tip.setPointerCapture(e.pointerId);tip.style.cursor="grabbing"});
-tip.addEventListener("pointermove",function(e){if(!dr)return;tip.style.left=Math.min(Math.max(0,dr.l+(e.clientX-dr.x)/dr.k),1920-560)+"px";tip.style.top=Math.min(Math.max(0,dr.t+(e.clientY-dr.y)/dr.k),1080-tip.offsetHeight)+"px"});
-tip.addEventListener("pointerup",function(){dr=null;tip.style.cursor=""});
-tip.addEventListener("wheel",function(e){e.stopPropagation()},{passive:true});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&tip.classList.contains("on")){hide();e.stopImmediatePropagation()}},true);
-function curI(){for(var i=0;i<slides.length;i++)if(slides[i].classList.contains("active"))return i;return 0}
-var last=curI();var mo=new MutationObserver(function(){var c=curI();if(c!==last){last=c;hide()}});
-slides.forEach(function(s){mo.observe(s,{attributes:true,attributeFilter:["class"]})});
-})();
-</script>
 </body>
 </html>
